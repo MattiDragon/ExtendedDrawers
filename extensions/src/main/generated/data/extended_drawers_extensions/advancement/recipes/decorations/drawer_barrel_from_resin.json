@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "extended_drawers_extensions:drawer_barrel_from_resin"
+        "recipes": "extended_drawers_extensions:drawer_barrel_from_resin"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

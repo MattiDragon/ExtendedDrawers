@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "extended_drawers:connector"
+        "recipes": "extended_drawers:connector"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

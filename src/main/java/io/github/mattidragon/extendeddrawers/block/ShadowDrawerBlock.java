@@ -16,6 +16,7 @@ import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -153,7 +154,7 @@ public class ShadowDrawerBlock extends NetworkBlockWithEntity<ShadowDrawerBlockE
             var extracted = (int) storage.extract(drawer.item, player.isShiftKeyDown() ? drawer.item.toStack().getMaxStackSize() : 1, t);
             if (extracted == 0) return;
             
-            player.getInventory().placeItemBackInInventory(drawer.item.toStack(extracted));
+            player.getInventory().placeItemBackInInventory(drawer.item.toStack(extracted), Prediction.SERVER_ONLY);
             t.commit();
         }
     }

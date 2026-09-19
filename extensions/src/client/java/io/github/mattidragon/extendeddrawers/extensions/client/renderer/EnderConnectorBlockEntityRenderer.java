@@ -51,8 +51,8 @@ public class EnderConnectorBlockEntityRenderer implements BlockEntityRenderer<En
             poseStack.translate(0.001, 0.001, 0.001);
 
             poseStack.pushPose();
-            poseStack.mulPose(Axis.YP.rotation(yaw));
-            poseStack.mulPose(Axis.XP.rotation(-pitch));
+            poseStack.rotate(Axis.YP, yaw);
+            poseStack.rotate(Axis.XP, -pitch);
 
             submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(TEXTURE_ID), (matricesEntry, vertexConsumer) -> {
                 quad(matricesEntry, vertexConsumer, light, length, -0.1f, 0.1f, 0.1f, 0.1f, new Vector3f(0, 1, 0));

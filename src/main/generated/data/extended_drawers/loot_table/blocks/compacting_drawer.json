@@ -2,28 +2,24 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:copy_components",
-              "include": [
-                "extended_drawers:drawer_contents",
-                "extended_drawers:compacting_drawer_contents"
-              ],
-              "source": "block_entity"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "include": [
+              "extended_drawers:drawer_contents",
+              "extended_drawers:compacting_drawer_contents"
+            ],
+            "source": "block_entity"
+          },
           "name": "extended_drawers:compacting_drawer"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ]
 }

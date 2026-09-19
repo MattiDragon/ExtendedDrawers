@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "extended_drawers_extensions:drawer_barrel_from_scrap"
+        "recipes": "extended_drawers_extensions:drawer_barrel_from_scrap"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

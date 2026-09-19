@@ -2,12 +2,12 @@ plugins {
     id("common")
 }
 
-val run = System.getenv("GITHUB_RUN_NUMBER")
+val run: String? = System.getenv("GITHUB_RUN_NUMBER")
 val isDev = System.getenv("DEV_BUILD") == "true"
 
-val mod_version: String by project
+val modVersion = project.property("mod_version") as String
 
-version = mod_version + (if (isDev) "-dev.$run" else "") + "+mc.${libs.versions.minecraft.get()}"
+version = modVersion + (if (isDev) "-dev.$run" else "") + "+mc.${libs.versions.minecraft.get()}"
 group = project.property("maven_group") as String
 base.archivesName = project.property("archives_base_name") as String
 
@@ -15,8 +15,6 @@ configurations.consumable("datagenElements")
 
 dependencies {
     libs.graphlib.core.let { api(it); include(it) }
-    //modLocalRuntime(libs.graphlib.debugrender)
-    //modImplementation(libs.patchouli)
 
     libs.configtoolkit.let { api(it); include(it); annotationProcessor(it) }
     libs.yacl.let { api(it); include(it) }

@@ -16,6 +16,7 @@ import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -111,7 +112,7 @@ public abstract class StorageDrawerBlock<T extends StorageDrawerBlockEntity> ext
             var extracted = (int) storage.extract(item, player.isShiftKeyDown() ? item.toStack().getMaxStackSize() : 1, t);
             if (extracted == 0) return;
 
-            player.getInventory().placeItemBackInInventory(item.toStack(extracted));
+            player.getInventory().placeItemBackInInventory(item.toStack(extracted), Prediction.SERVER_ONLY);
 
             t.commit();
         }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "extended_drawers:access_point"
+        "recipes": "extended_drawers:access_point"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

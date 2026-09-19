@@ -79,7 +79,7 @@ public abstract class AbstractDrawerBlockEntityRenderer<T extends BlockEntity, S
     protected void renderHiddenOverlay(boolean small, int light, PoseStack matrices, SubmitNodeCollector queue) {
         matrices.pushPose();
         if (small) matrices.scale(0.5f, 0.5f, 1);
-        matrices.mulPose(Axis.XP.rotationDegrees(90));
+        matrices.rotateDegrees(Axis.XP, 90);
         matrices.translate(-0.5, -1, -0.5);
 
         @SuppressWarnings("deprecation")
@@ -101,7 +101,7 @@ public abstract class AbstractDrawerBlockEntityRenderer<T extends BlockEntity, S
         for (var icon : icons) {
             matrices.translate(increment, 0, 0.001);
             matrices.pushPose();
-            matrices.mulPose(Axis.XP.rotationDegrees(90));
+            matrices.rotateDegrees(Axis.XP, 90);
             matrices.translate(-0.125, -0.24, -0.5);
             matrices.scale(0.25f, 0.25f, 0.25f);
 
@@ -164,7 +164,7 @@ public abstract class AbstractDrawerBlockEntityRenderer<T extends BlockEntity, S
         var config = ExtendedDrawers.CONFIG.get().client();
 
         matrices.pushPose();
-        matrices.mulPose(Axis.XP.rotationDegrees(180));
+        matrices.rotateDegrees(Axis.XP, 180);
         if (small) {
             matrices.translate(0, 0.25, 0);
         } else {

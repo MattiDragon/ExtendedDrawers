@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "extended_drawers:t4_upgrade"
+        "recipes": "extended_drawers:t4_upgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

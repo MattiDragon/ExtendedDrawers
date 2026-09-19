@@ -10,6 +10,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.util.Prediction;
 import org.jspecify.annotations.Nullable;
 
 public class ItemUtils {
@@ -28,7 +29,7 @@ public class ItemUtils {
             int z = pos.getZ() + (side == null ? 0 : side.getStepZ());
             level.addFreshEntity(new ItemEntity(level, x, pos.getY(), z, stack));
         } else
-            player.getInventory().placeItemBackInInventory(stack);
+            player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY);
     }
 
     public static boolean canStoreInDrawer(ItemVariant variant) {

@@ -26,17 +26,17 @@ fabricApi.configureTests {
 loom.runs {
     register("testClient") {
         inherit(named("client").get())
-        source("gametest")
-        runDir("runTest")
-        configName = "Testing Client"
+        sourceSet = "gametest"
+        runDirectory.dir("runTest")
+        displayName = "Testing Client"
     }
 
     named("gameTest") {
-        configName = "Server GameTest"
+        displayName = "Server GameTest"
     }
 
     named("clientGameTest") {
-        configName = "Client GameTest"
+        displayName = "Client GameTest"
     }
 }
 

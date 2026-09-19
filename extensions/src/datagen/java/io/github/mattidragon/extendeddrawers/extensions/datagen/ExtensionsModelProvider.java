@@ -52,7 +52,7 @@ class ExtensionsModelProvider extends FabricModelProvider {
         var bottomId = new Material(ExtendedDrawers.id("block/drawer_base"));
 
         var closedVariant = BlockModelGenerators.plainVariant(
-                TexturedModel.CUBE_TOP_BOTTOM
+                TexturedModel.CUBE_BOTTOM_TOP
                         .get(block)
                         .updateTextures(textureMap ->
                                 textureMap.put(TextureSlot.SIDE, sideId)
@@ -62,7 +62,7 @@ class ExtensionsModelProvider extends FabricModelProvider {
         );
 
         var openVariant = BlockModelGenerators.plainVariant(
-                TexturedModel.CUBE_TOP_BOTTOM
+                TexturedModel.CUBE_BOTTOM_TOP
                         .get(block)
                         .updateTextures(textureMap ->
                                 textureMap.put(TextureSlot.SIDE, sideId)

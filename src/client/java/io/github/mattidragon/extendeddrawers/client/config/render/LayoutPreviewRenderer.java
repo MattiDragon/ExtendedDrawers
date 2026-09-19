@@ -35,8 +35,8 @@ public class LayoutPreviewRenderer extends PictureInPictureRenderer<LayoutPrevie
 
         poseStack.pushPose();
         poseStack.scale(state.size(), state.size(), state.size());
-        poseStack.mulPose(Axis.XP.rotationDegrees(180));
-        poseStack.mulPose(Axis.YP.rotationDegrees(180));
+        poseStack.rotateDegrees(Axis.XP, 180);
+        poseStack.rotateDegrees(Axis.YP, 180);
         poseStack.last().normal().rotate(Axis.XP.rotationDegrees(-90));
 
         var state1 = new DrawerRenderState();
