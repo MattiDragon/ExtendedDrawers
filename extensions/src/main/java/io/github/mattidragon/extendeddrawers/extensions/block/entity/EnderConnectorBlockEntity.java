@@ -9,7 +9,7 @@ import io.github.mattidragon.extendeddrawers.extensions.network.link.EnderConnec
 import io.github.mattidragon.extendeddrawers.extensions.network.node.EnderConnectorBlockNode;
 import io.github.mattidragon.extendeddrawers.network.NetworkRegistry;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -42,7 +42,7 @@ public class EnderConnectorBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         TagValueOutput writeView;
         try (var errorReporter = new ProblemReporter.ScopedCollector(problemPath(), ExtendedDrawersExtensions.LOGGER)) {
             writeView = TagValueOutput.createWithoutContext(errorReporter);

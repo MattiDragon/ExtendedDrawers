@@ -6,16 +6,16 @@ import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityT
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 import static io.github.mattidragon.extendeddrawers.extensions.ExtendedDrawersExtensions.id;
 
 public class ExtensionBlocks {
-    public static final Block DRAWER_BARREL = new DrawerBarrelBlock(BlockBehaviour.Properties.of().setId(ExtensionBlockItemIds.DRAWER_BARREL.block()).mapColor(MapColor.PODZOL).ignitedByLava().strength(2f, 3f).sound(SoundType.WOOD));
-    public static final Block ENDER_CONNECTOR = new EnderConnectorBlock(BlockBehaviour.Properties.of().setId(ExtensionBlockItemIds.ENDER_CONNECTOR.block()).mapColor(MapColor.SAND).strength(3f, 9f).sound(SoundType.STONE));
+    public static final Block DRAWER_BARREL = new DrawerBarrelBlock(BlockBehaviour.Properties.of().setId(ExtensionBlockItemIds.DRAWER_BARREL.block()).mapColor(MapColor.PODZOL).ignitedByLava().strength(2f, 3f).sound(BlockSoundSets.WOOD));
+    public static final Block ENDER_CONNECTOR = new EnderConnectorBlock(BlockBehaviour.Properties.of().setId(ExtensionBlockItemIds.ENDER_CONNECTOR.block()).mapColor(MapColor.SAND).strength(3f, 9f).sound(BlockSoundSets.STONE));
 
     public static final BlockEntityType<DrawerBarrelBlockEntity> DRAWER_BARREL_ENTITY = FabricBlockEntityTypeBuilder.create(DrawerBarrelBlockEntity::new, DRAWER_BARREL).build();
     public static final BlockEntityType<EnderConnectorBlockEntity> ENDER_CONNECTOR_ENTITY = FabricBlockEntityTypeBuilder.create(EnderConnectorBlockEntity::new, ENDER_CONNECTOR).build();

@@ -13,8 +13,8 @@ import io.github.mattidragon.extendeddrawers.misc.CreativeBreakingBehaviour;
 import io.github.mattidragon.extendeddrawers.network.cache.CachingMode;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.network.chat.Component;
@@ -300,7 +300,7 @@ public class ConfigScreenFactory {
             var blockAtlas = TextureAtlas.LOCATION_ITEMS;
             var sprite = graphics.getSprite(new SpriteId(blockAtlas, id));
 
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x + renderWidth / 3, y, renderWidth / 3, renderWidth / 3);
+            graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x + renderWidth / 3, y, renderWidth / 3, renderWidth / 3);
 
             return renderWidth / 3;
         }
