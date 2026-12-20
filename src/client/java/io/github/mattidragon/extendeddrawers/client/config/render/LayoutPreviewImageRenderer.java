@@ -8,7 +8,7 @@ import io.github.mattidragon.extendeddrawers.config.category.ClientCategory;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.network.chat.Component;
@@ -68,9 +68,9 @@ public class LayoutPreviewImageRenderer implements ImageRenderer {
 
         var matrices = graphics.pose();
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, graphics.getSprite(new SpriteId(atlas, id("block/single_drawer"))), x, y, size, size);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, graphics.getSprite(new SpriteId(atlas, id("block/quad_drawer"))), x + size, y, size, size);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, graphics.getSprite(new SpriteId(atlas, id("block/compacting_drawer"))), x + 2 * size, y, size, size);
+        graphics.blitSprite(GuiPipeline.TEXTURED, graphics.getSprite(new SpriteId(atlas, id("block/single_drawer"))), x, y, size, size);
+        graphics.blitSprite(GuiPipeline.TEXTURED, graphics.getSprite(new SpriteId(atlas, id("block/quad_drawer"))), x + size, y, size, size);
+        graphics.blitSprite(GuiPipeline.TEXTURED, graphics.getSprite(new SpriteId(atlas, id("block/compacting_drawer"))), x + 2 * size, y, size, size);
 
         graphics.guiRenderState.addPicturesInPictureState(new LayoutPreviewRenderState(
                 newConfig, size, new Matrix3x2f(matrices), x, y, x + renderWidth, y + size, 1, graphics.scissorStack.peek()

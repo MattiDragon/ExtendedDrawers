@@ -19,6 +19,7 @@ import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -63,7 +64,7 @@ public class ExtendedDrawers implements ModInitializer {
     private static void registerCommand() {
         CommandRegistrationCallback.EVENT.register((dispatcher, _, _) -> {
             var root = Commands.literal("extended_drawers")
-                    .requires(Commands.hasPermission(Commands.LEVEL_ADMINS));
+                    .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS));
 
             root.then(Commands.literal("reload")
                     .executes(context -> {

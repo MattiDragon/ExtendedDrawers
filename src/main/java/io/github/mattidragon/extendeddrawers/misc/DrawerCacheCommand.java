@@ -8,6 +8,7 @@ import io.github.mattidragon.extendeddrawers.network.node.CompactingDrawerBlockN
 import io.github.mattidragon.extendeddrawers.network.node.DrawerBlockNode;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.network.chat.Component;
@@ -18,7 +19,7 @@ public class DrawerCacheCommand {
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(Commands.literal("drawercache")
-                    .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                    .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                     .then(Commands.argument("pos", BlockPosArgument.blockPos())
                             .then(Commands.literal("print")
                                     .executes(context -> {
