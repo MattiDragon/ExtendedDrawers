@@ -39,7 +39,7 @@
   "depends": {
     "fabricloader": ">=0.19.5",
     "fabric-api": ">=0.161.0",
-    "minecraft": "~26.4",
+    "minecraft": "~26.4.1",
     "graphlib": "*"
   },
   "recommends(disabled)": {
